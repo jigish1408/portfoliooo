@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS | Futuristic Portfolio</title>
+  <meta name="description" content="A futuristic 3D interactive portfolio showcasing cutting-edge design and development skills." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-text">INITIALIZING</div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+      <div class="loader-percent" id="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>NEXUS<span class="logo-bracket">]</span>
+    </div>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link" id="nav-home">HOME</a>
+      <a href="#about" class="nav-link" id="nav-about">ABOUT</a>
+      <a href="#skills" class="nav-link" id="nav-skills">SKILLS</a>
+      <a href="#projects" class="nav-link" id="nav-projects">PROJECTS</a>
+      <a href="#contact" class="nav-link" id="nav-contact">CONTACT</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">ONLINE</span>
+    </div>
+  </nav>
+
+  <!-- Three.js Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- HERO SECTION -->
+    <section class="section hero-section" id="hero">
+      <div class="hero-content">
+        <div class="hero-tag glitch-wrap">
+          <span class="glitch" data-text="FULL STACK DEVELOPER">FULL STACK DEVELOPER</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-line line1">JIGISH</span>
+          <span class="hero-line line2">CHAUDHARI</span>
+        </h1>
+        <p class="hero-subtitle">Crafting digital experiences from the future</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary" id="btn-projects">EXPLORE WORK</a>
+          <a href="#contact" class="btn btn-ghost" id="btn-contact">CONTACT ME</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-target="47">0</span>
+            <span class="stat-label">PROJECTS</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="5">0</span>
+            <span class="stat-label">YEARS EXP</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="30">0</span>
+            <span class="stat-label">CLIENTS</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="orb-container">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="orb-core">
+            <div class="orb-inner-ring"></div>
+            <div class="orb-inner-ring orb-inner-ring-2"></div>
+            <span class="orb-text">3D</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator" id="scroll-indicator">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span>SCROLL DOWN</span>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">ABOUT ME</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-card-3d" id="about-card">
+            <div class="about-card-inner">
+              <div class="card-face card-front">
+                <div class="about-avatar">
+                  <div class="avatar-ring avatar-ring-1"></div>
+                  <div class="avatar-ring avatar-ring-2"></div>
+                  <div class="avatar-core">
+                    <span class="avatar-initials">AN</span>
+                  </div>
+                </div>
+                <div class="card-data">
+                  <span class="data-line">ID: NEXUS-001</span>
+                  <span class="data-line">CLASS: DEVELOPER</span>
+                  <span class="data-line">LVL: EXPERT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-badges">
+            <div class="badge badge-1">React</div>
+            <div class="badge badge-2">Three.js</div>
+            <div class="badge badge-3">Node.js</div>
+            <div class="badge badge-4">AI/ML</div>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="about-text">
+            I'm a <span class="highlight">Full-Stack Developer</span> and <span class="highlight">Creative Technologist</span> 
+            operating at the intersection of code, design, and imagination. I build immersive digital 
+            experiences that push the boundaries of what's possible on the web.
+          </p>
+          <p class="about-text">
+            With a passion for <span class="highlight">3D graphics</span>, <span class="highlight">real-time systems</span>, 
+            and <span class="highlight">AI-driven interfaces</span>, I turn complex problems into elegant, 
+            futuristic solutions that leave users in awe.
+          </p>
+          <div class="about-facts">
+            <div class="fact-item">
+              <div class="fact-icon">⚡</div>
+              <div class="fact-content">
+                <span class="fact-title">Performance First</span>
+                <span class="fact-desc">60fps experiences, always</span>
+              </div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-icon">🌐</div>
+              <div class="fact-content">
+                <span class="fact-title">Global Scale</span>
+                <span class="fact-desc">Deployed in 20+ countries</span>
+              </div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-icon">🤖</div>
+              <div class="fact-content">
+                <span class="fact-title">AI Integrated</span>
+                <span class="fact-desc">Smart solutions by design</span>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary" id="btn-hire">HIRE ME</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section skills-section" id="skills">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">SKILL MATRIX</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category" id="skill-cat-1">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">◈</span>
+            <span class="skill-cat-title">FRONTEND</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>React / Next.js</span><span class="skill-pct">95%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>Three.js / WebGL</span><span class="skill-pct">88%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>CSS / Animations</span><span class="skill-pct">92%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>TypeScript</span><span class="skill-pct">90%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category" id="skill-cat-2">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">◉</span>
+            <span class="skill-cat-title">BACKEND</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>Node.js / Express</span><span class="skill-pct">91%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="91"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>Python / FastAPI</span><span class="skill-pct">85%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>PostgreSQL / Redis</span><span class="skill-pct">87%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="87"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>GraphQL / REST</span><span class="skill-pct">89%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="89"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category" id="skill-cat-3">
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">◆</span>
+            <span class="skill-cat-title">AI & TOOLS</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>TensorFlow / PyTorch</span><span class="skill-pct">78%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>Docker / Kubernetes</span><span class="skill-pct">83%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="83"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>AWS / GCP</span><span class="skill-pct">80%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><span>Blender / GLSL</span><span class="skill-pct">75%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Tech Orbit -->
+      <div class="tech-orbit-container" id="tech-orbit">
+        <div class="orbit-center">TECH STACK</div>
+        <div class="orbit orbit-1">
+          <div class="orbit-item" style="--i:0">JS</div>
+          <div class="orbit-item" style="--i:1">PY</div>
+          <div class="orbit-item" style="--i:2">TS</div>
+          <div class="orbit-item" style="--i:3">GO</div>
+        </div>
+        <div class="orbit orbit-2">
+          <div class="orbit-item" style="--i:0">REACT</div>
+          <div class="orbit-item" style="--i:1">NODE</div>
+          <div class="orbit-item" style="--i:2">AWS</div>
+          <div class="orbit-item" style="--i:3">K8S</div>
+          <div class="orbit-item" style="--i:4">GQL</div>
+          <div class="orbit-item" style="--i:5">ML</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">PROJECTS</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-filter">
+        <button class="filter-btn active" data-filter="all" id="filter-all">ALL</button>
+        <button class="filter-btn" data-filter="web" id="filter-web">WEB</button>
+        <button class="filter-btn" data-filter="ai" id="filter-ai">AI/ML</button>
+        <button class="filter-btn" data-filter="3d" id="filter-3d">3D</button>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+        <div class="project-card" data-category="3d web" id="proj-1">
+          <div class="project-card-bg"></div>
+          <div class="project-num">01</div>
+          <div class="project-tags">
+            <span class="project-tag">Three.js</span>
+            <span class="project-tag">WebGL</span>
+          </div>
+          <h3 class="project-title">NEBULA EXPLORER</h3>
+          <p class="project-desc">An immersive 3D space exploration experience built with Three.js and GLSL shaders. Navigate through procedurally generated star systems.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span>React</span><span>Three.js</span><span>GLSL</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" id="proj-1-live">LIVE ↗</a>
+              <a href="#" class="project-link" id="proj-1-code">CODE ↗</a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" data-category="ai" id="proj-2">
+          <div class="project-card-bg"></div>
+          <div class="project-num">02</div>
+          <div class="project-tags">
+            <span class="project-tag">AI</span>
+            <span class="project-tag">NLP</span>
+          </div>
+          <h3 class="project-title">NEURAL INTERFACE</h3>
+          <p class="project-desc">AI-powered conversational system with real-time natural language processing. Integrates GPT-4 with custom fine-tuned models for domain expertise.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span>Python</span><span>FastAPI</span><span>GPT-4</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" id="proj-2-live">LIVE ↗</a>
+              <a href="#" class="project-link" id="proj-2-code">CODE ↗</a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" data-category="web" id="proj-3">
+          <div class="project-card-bg"></div>
+          <div class="project-num">03</div>
+          <div class="project-tags">
+            <span class="project-tag">Web3</span>
+            <span class="project-tag">Blockchain</span>
+          </div>
+          <h3 class="project-title">CRYPTO NEXUS</h3>
+          <p class="project-desc">Decentralized trading platform with real-time market analytics, NFT marketplace, and multi-chain wallet integration.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span>Next.js</span><span>Solidity</span><span>Web3</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" id="proj-3-live">LIVE ↗</a>
+              <a href="#" class="project-link" id="proj-3-code">CODE ↗</a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" data-category="ai 3d" id="proj-4">
+          <div class="project-card-bg"></div>
+          <div class="project-num">04</div>
+          <div class="project-tags">
+            <span class="project-tag">CV</span>
+            <span class="project-tag">AR</span>
+          </div>
+          <h3 class="project-title">VISION AR</h3>
+          <p class="project-desc">Augmented reality system using computer vision for real-time object detection and 3D overlay in browser environment.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span>TF.js</span><span>WebXR</span><span>WASM</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" id="proj-4-live">LIVE ↗</a>
+              <a href="#" class="project-link" id="proj-4-code">CODE ↗</a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" data-category="web" id="proj-5">
+          <div class="project-card-bg"></div>
+          <div class="project-num">05</div>
+          <div class="project-tags">
+            <span class="project-tag">SaaS</span>
+            <span class="project-tag">Dashboard</span>
+          </div>
+          <h3 class="project-title">DATA MATRIX</h3>
+          <p class="project-desc">Enterprise data analytics platform with real-time dashboards, predictive modeling, and automated reporting pipeline.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span>React</span><span>D3.js</span><span>Node</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" id="proj-5-live">LIVE ↗</a>
+              <a href="#" class="project-link" id="proj-5-code">CODE ↗</a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" data-category="3d ai" id="proj-6">
+          <div class="project-card-bg"></div>
+          <div class="project-num">06</div>
+          <div class="project-tags">
+            <span class="project-tag">3D</span>
+            <span class="project-tag">Generative</span>
+          </div>
+          <h3 class="project-title">GEN ART ENGINE</h3>
+          <p class="project-desc">AI-powered generative art platform creating unique 3D sculptures using diffusion models and parametric design algorithms.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span>Stable Diff</span><span>Three.js</span><span>Python</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" id="proj-6-live">LIVE ↗</a>
+              <a href="#" class="project-link" id="proj-6-code">CODE ↗</a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">CONTACT</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 class="contact-tagline">LET'S BUILD<br /><span class="highlight">THE FUTURE</span></h3>
+          <p class="contact-desc">Available for freelance projects, collaborations, and full-time positions. Let's create something extraordinary together.</p>
+          <div class="contact-links">
+            <a href="mailto:chaudharijigish5@gmail.com" class="contact-item" id="contact-email">
+              <span class="contact-item-icon">✉</span>
+              <span class="contact-item-text">chaudharijigish5@gmail.com</span>
+              <span class="contact-item-arrow">→</span>
+            </a>
+            <a href="https://github.com/jigish1408" target="_blank" rel="noopener noreferrer" class="contact-item" id="contact-github">
+              <span class="contact-item-icon">⌥</span>
+              <span class="contact-item-text">github.com/jigish1408</span>
+              <span class="contact-item-arrow">→</span>
+            </a>
+            <a href="https://www.linkedin.com/in/jigish-chaudhari-79856a312/" target="_blank" rel="noopener noreferrer" class="contact-item" id="contact-linkedin">
+              <span class="contact-item-icon">◎</span>
+              <span class="contact-item-text">linkedin.com/in/jigish-chaudhari-79856a312/</span>
+              <span class="contact-item-arrow">→</span>
+            </a>
+            <a href="#" class="contact-item" id="contact-twitter">
+              <span class="contact-item-icon">◈</span>
+              <span class="contact-item-text">@alexnexus</span>
+              <span class="contact-item-arrow">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-field" id="field-name">
+              <label for="name-input">NAME</label>
+              <input type="text" id="name-input" name="name" placeholder="Your Name" autocomplete="name" />
+              <div class="field-line"></div>
+            </div>
+            <div class="form-field" id="field-email">
+              <label for="email-input">EMAIL</label>
+              <input type="email" id="email-input" name="email" placeholder="your@email.com" autocomplete="email" />
+              <div class="field-line"></div>
+            </div>
+            <div class="form-field" id="field-subject">
+              <label for="subject-input">SUBJECT</label>
+              <input type="text" id="subject-input" name="subject" placeholder="Project Type" />
+              <div class="field-line"></div>
+            </div>
+            <div class="form-field" id="field-message">
+              <label for="message-input">MESSAGE</label>
+              <textarea id="message-input" name="message" rows="4" placeholder="Tell me about your project..."></textarea>
+              <div class="field-line"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+              <span class="btn-text">TRANSMIT MESSAGE</span>
+              <span class="btn-loader" id="form-loader" style="display:none">●●●</span>
+            </button>
+            <div class="form-success" id="form-success" style="display:none">
+              <span>✓ MESSAGE RECEIVED — I'LL BE IN TOUCH SOON</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <span class="footer-logo">[NEXUS]</span>
+      <span class="footer-text">© 2025 Jigish Chaudhari · Crafted with passion from the future</span>
+      <span class="footer-version">v2.0.1</span>
+    </div>
+  </footer>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
